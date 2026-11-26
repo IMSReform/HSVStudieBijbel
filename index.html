@@ -22267,7 +22267,7 @@ function toggleOutlinePopup(){
  // The plain-text outline section is redundant when the structured, tap-to-jump outline below exists
  if(_outline&&/^(bosquejo|outline|overzicht|gliederung)$/i.test((sec.title||'').trim()))return;
  var secEl=mk('div','');secEl.style.cssText='border-bottom:1px solid var(--paper2)';
- var shdr=mk('div','');shdr.style.cssText='display:flex;align-items:center;justify-content:space-between;padding:10px 16px;cursor:pointer;background:#fff;-webkit-user-select:none;user-select:none';
+ var shdr=mk('div','');shdr.style.cssText='display:flex;align-items:center;justify-content:space-between;padding:10px 16px;cursor:pointer;background:var(--paper);-webkit-user-select:none;user-select:none';
  var st=mk('span','');st.style.cssText='font-size:13px;font-weight:600;color:var(--ink);font-family:Roboto,sans-serif';st.textContent=sec.title;
  var sarr=mk('span','');sarr.style.cssText='color:var(--teal2);font-size:14px;transition:transform .2s';sarr.textContent='›';
  shdr.appendChild(st);shdr.appendChild(sarr);
