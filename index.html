@@ -34241,5 +34241,44 @@ document.addEventListener('scroll',function(e){
 /* popup text selection (verse popup tabs, inline panes, cross-ref popup): handles too */
 var os=window.showVAM;
 })();
+</script><style>/*PICKWIDE*/@media (min-width:700px){#pickerModal .modal-sheet{width:min(820px,92vw)!important;max-width:min(820px,92vw)!important;border-radius:20px!important}#pickerModal .book-grid{grid-template-columns:repeat(10,1fr)!important;gap:4px 2px}#pickerModal .chap-grid{grid-template-columns:repeat(12,1fr)!important;gap:4px 2px}#pickerModal .book-btn,#pickerModal .chap-btn{padding:12px 2px!important;font-size:14px!important}#pickerModal .modal-body{padding-left:28px!important;padding-right:28px!important}}</style><script>/*STUDYHIST*/
+(function(){
+function ge(i){return document.getElementById(i);}
+var L={en:'History',nl:'Geschiedenis',es:'Historial',de:'Verlauf'};
+function lbl(){try{return L[LANG]||L.en;}catch(e){return L.en;}}
+function add(){
+ var row=ge('studyToolRow');if(!row)return;
+ var b=ge('studyHistBtn');
+ if(!b){
+  b=document.createElement('button');b.id='studyHistBtn';b.className='study-tool-btn';
+  b.onclick=function(){try{studyOpenSheet('hist');}catch(e){}};
+  b.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span></span>';
+  var saved=row.querySelector('[onclick*="saved"]');
+  if(saved&&saved.nextSibling)row.insertBefore(b,saved.nextSibling);else row.appendChild(b);
+ }
+ var sp=b.querySelector('span');if(sp)sp.textContent=lbl();
+}
+var oo=window.openStudyMode;
+if(typeof oo==='function'){window.openStudyMode=openStudyMode=function(){var r=oo.apply(this,arguments);try{add();}catch(e){}return r;};}
+/* in study mode a history entry must change the study chapter, not the hidden reader */
+var oh=window.renderHist;
+if(typeof oh==='function'){window.renderHist=renderHist=function(){
+ var r=oh.apply(this,arguments);
+ try{
+  if(!document.body.classList.contains('study-open'))return r;
+  var items=document.querySelectorAll('#histBody .hist-item');
+  items.forEach(function(it,i){var h=histList[i];if(!h)return;
+   it.onclick=function(){
+    try{studySaveNote(true);}catch(e){}
+    CUR.bi=h.bi;CUR.ci=h.ci;
+    try{if(h.trans&&h.trans!==TRANS){TRANS=h.trans;setTrans(h.trans);}}catch(e){}
+    try{closeSheet('hist');}catch(e){}
+    try{studyCloseActivePopup();}catch(e){}
+    try{renderStudyRead();studyLoadNote();}catch(e){}
+   };});
+ }catch(e){}
+ return r;};}
+add();
+})();
 </script></body>
 </html>
