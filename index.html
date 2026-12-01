@@ -35248,16 +35248,20 @@ html.st2h #tpHlBar{display:none!important}
 #st2Tools .st2-tb{min-width:36px;height:36px;border:none;border-radius:50%;background:none;color:#4d6a70;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
 #st2Tools .st2-tb.on{background:#2a8f95;color:#fff}
 #st2Tools .st2-done{color:#2a8f95;font-weight:800}
+
+.st2-rs.c{bottom:-8px;right:-14px;width:24px;height:24px}
+.st2-rs.c:after{right:5px;bottom:5px;width:11px;height:11px;opacity:.4}
+.st2-it:hover .st2-rs.c:after,.st2-it.rsz .st2-rs.c:after{opacity:.85}
 </style>
 <script>/*STUDY2*/
 (function(){
 if(window._STUDY2)return;window._STUDY2=1;
 function ge(i){return document.getElementById(i);}
 function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
-var L={en:{newS:'+ New study',manage:'Manage / search…',untitled:'New study',added:'Added to study ✓',already:'Already in study',note:'Write here…',empty:'Select a verse or a comment on the left and add it here. Drag to arrange. Double-tap for a free note.',close:'Close',addT:'Add verses',pen:'Pencil'},
-nl:{newS:'+ Nieuwe studie',manage:'Beheren / zoeken…',untitled:'Nieuwe studie',added:'Aan studie toegevoegd ✓',already:'Al in studie',note:'Schrijf hier…',empty:'Selecteer links een vers of commentaar en voeg het hier toe. Sleep om te ordenen. Dubbeltik voor een vrije notitie.',close:'Sluiten',addT:'Verzen toevoegen',pen:'Potlood'},
-es:{newS:'+ Nuevo estudio',manage:'Gestionar / buscar…',untitled:'Nuevo estudio',added:'Añadido al estudio ✓',already:'Ya está en el estudio',note:'Escribe aquí…',empty:'Selecciona a la izquierda un versículo o comentario y añádelo aquí. Arrastra para ordenar. Doble toque para una nota libre.',close:'Cerrar',addT:'Añadir versículos',pen:'Lápiz'},
-de:{newS:'+ Neue Studie',manage:'Verwalten / suchen…',untitled:'Neue Studie',added:'Zur Studie hinzugefügt ✓',already:'Schon in der Studie',note:'Hier schreiben…',empty:'Wähle links einen Vers oder Kommentar und füge ihn hier hinzu. Ziehen zum Anordnen. Doppeltippen für eine freie Notiz.',close:'Schließen',addT:'Verse hinzufügen',pen:'Stift'}};
+var L={en:{newS:'+ New study',manage:'Manage / search…',untitled:'New study',added:'Added to study ✓',already:'Already in study',note:'Write here…',empty:'Select a verse or a comment on the left and add it here. Drag to arrange. Double-tap for a free note.',close:'Close',addT:'Add verses',snap:'Snap to grid',pen:'Pencil'},
+nl:{newS:'+ Nieuwe studie',manage:'Beheren / zoeken…',untitled:'Nieuwe studie',added:'Aan studie toegevoegd ✓',already:'Al in studie',note:'Schrijf hier…',empty:'Selecteer links een vers of commentaar en voeg het hier toe. Sleep om te ordenen. Dubbeltik voor een vrije notitie.',close:'Sluiten',addT:'Verzen toevoegen',snap:'Uitlijnen op raster',pen:'Potlood'},
+es:{newS:'+ Nuevo estudio',manage:'Gestionar / buscar…',untitled:'Nuevo estudio',added:'Añadido al estudio ✓',already:'Ya está en el estudio',note:'Escribe aquí…',empty:'Selecciona a la izquierda un versículo o comentario y añádelo aquí. Arrastra para ordenar. Doble toque para una nota libre.',close:'Cerrar',addT:'Añadir versículos',snap:'Ajustar a la cuadrícula',pen:'Lápiz'},
+de:{newS:'+ Neue Studie',manage:'Verwalten / suchen…',untitled:'Neue Studie',added:'Zur Studie hinzugefügt ✓',already:'Schon in der Studie',note:'Hier schreiben…',empty:'Wähle links einen Vers oder Kommentar und füge ihn hier hinzu. Ziehen zum Anordnen. Doppeltippen für eine freie Notiz.',close:'Schließen',addT:'Verse hinzufügen',snap:'Am Raster ausrichten',pen:'Stift'}};
 function t(k){var l='en';try{if(L[LANG])l=LANG;}catch(e){}return L[l][k]||L.en[k]||k;}
 var ACT=null,on=false,board=null,canvas=null,nameIn=null;
 function topics(){if(!settings.topics)settings.topics={};return settings.topics;}
@@ -35271,7 +35275,9 @@ function pick(){
  setAct(id);
 }
 function gid(){return 'i'+Date.now().toString(36)+Math.floor(Math.random()*1e4).toString(36);}
-function nextPos(){var m=0;if(canvas)canvas.querySelectorAll('.st2-it,.st2-note').forEach(function(e){m=Math.max(m,e.offsetTop+e.offsetHeight);});return {x:28,y:m?m+26:24};}
+var G=26;function snapOn(){try{return localStorage.getItem('st2Snap')!=='0';}catch(e){return true;}}
+function sn(v){return snapOn()?Math.round(v/G)*G:Math.round(v);}
+function nextPos(){var m=0;if(canvas)canvas.querySelectorAll('.st2-it,.st2-note').forEach(function(e){m=Math.max(m,e.offsetTop+e.offsetHeight);});return {x:G,y:m?Math.ceil((m+20)/G)*G:G};}
 function jump(it){
  try{closeAllSheets();}catch(e){}
  CUR.bi=it.bi;CUR.ci=it.ci;
@@ -35287,7 +35293,7 @@ function drag(handle,node,obj,onTap){
   var sx=e.clientX,sy=e.clientY,x0=obj.x||0,y0=obj.y||0,moved=false;
   try{handle.setPointerCapture(e.pointerId);}catch(_){}
   function mv(ev){var dx=ev.clientX-sx,dy=ev.clientY-sy;if(!moved&&Math.abs(dx)+Math.abs(dy)<6)return;moved=true;
-   obj.x=Math.max(0,Math.round(x0+dx));obj.y=Math.max(0,Math.round(y0+dy));node.style.left=obj.x+'px';node.style.top=obj.y+'px';node.classList.add('drag');}
+   obj.x=Math.max(0,sn(x0+dx));obj.y=Math.max(0,sn(y0+dy));node.style.left=obj.x+'px';node.style.top=obj.y+'px';node.classList.add('drag');}
   function up(){handle.removeEventListener('pointermove',mv);handle.removeEventListener('pointerup',up);handle.removeEventListener('pointercancel',up);node.classList.remove('drag');
    if(moved){var p=tp();if(p)p.ts=Date.now();save();grow();}else if(onTap)onTap();}
   handle.addEventListener('pointermove',mv);handle.addEventListener('pointerup',up);handle.addEventListener('pointercancel',up);
@@ -35302,14 +35308,14 @@ function resizer(node,obj){
    var sx=e.clientX,w0=node.offsetWidth,x0=obj.x||0;node.classList.add('rsz');
    function mv(ev){var dx=ev.clientX-sx;
     if(side==='l'){var w=Math.max(160,w0-dx);var nx=Math.max(0,x0+(w0-w));obj.w=Math.round(w0+(x0-nx));obj.x=Math.round(nx);node.style.left=obj.x+'px';}
-    else{obj.w=Math.round(Math.max(160,w0+dx));}
+    else{obj.w=Math.max(G*6,snapOn()?Math.round((w0+dx)/G)*G:Math.round(w0+dx));}
     node.style.width=obj.w+'px';}
    function up(){node.classList.remove('rsz');rs.removeEventListener('pointermove',mv);rs.removeEventListener('pointerup',up);rs.removeEventListener('pointercancel',up);var p=tp();if(p)p.ts=Date.now();save();grow();}
    rs.addEventListener('pointermove',mv);rs.addEventListener('pointerup',up);rs.addEventListener('pointercancel',up);
   });
   rs.addEventListener('dblclick',function(e){e.stopPropagation();delete obj.w;node.style.width='';save();grow();});
  }
- mk('r','r');mk('l','l');mk('c','r');
+ mk('c','r');
 }
 function removeItem(it){var p=tp();if(!p)return;p.items=(p.items||[]).filter(function(x){return x!==it;});p.ts=Date.now();save();render();}
 function itemEl(it){
@@ -35350,10 +35356,10 @@ function render(){
   canvas.appendChild(itemEl(it));
  });
  if(legacy.length){
-  var cy=24;
+  var cy=G;
   legacy.forEach(function(it){
    var d=canvas.querySelector('[data-iid="'+it.id+'"]');
-   it.x=28;it.y=cy;it.lay=1;if(d){d.style.left='28px';d.style.top=cy+'px';cy+=d.offsetHeight+28;}else cy+=150;
+   it.x=G;it.y=cy;it.lay=1;if(d){d.style.left=G+'px';d.style.top=cy+'px';cy=Math.ceil((cy+d.offsetHeight+20)/G)*G;}else cy+=156;
   });
   dirty=true;
  }
@@ -35379,6 +35385,7 @@ function menu(e){
  var rest=all.filter(function(id){return !shown[id];});
  if(rest.length&&Object.keys(shown).length)m.appendChild(el('div','st2-fl','\u2014'));
  rest.forEach(trow);
+ row(t('snap'),snapOn()?'\u2713':'',false,function(){try{localStorage.setItem('st2Snap',snapOn()?'0':'1');}catch(e){}if(snapOn()){var p=tp();if(p){(p.items||[]).concat(p.fnotes||[]).forEach(function(o){o.x=Math.max(0,sn(o.x||0));o.y=Math.max(0,sn(o.y||0));if(o.w)o.w=Math.max(G*6,Math.round(o.w/G)*G);});save();}}render();});
  row(t('newS'),'',false,function(){var id=window._TP.newTopic();setAct(id);render();setTimeout(function(){if(nameIn)nameIn.focus();},100);});
  row(t('manage'),'',false,function(){try{window._TP.openPanel('topic',ACT);}catch(e){}});
  document.documentElement.appendChild(bd);document.documentElement.appendChild(m);
@@ -35399,7 +35406,7 @@ function build(){
  canvas.addEventListener('dblclick',function(e){
   if(e.target!==canvas&&!(e.target.classList&&e.target.classList.contains('st2-empty')))return;
   var p=tp();if(!p)return;var r=canvas.getBoundingClientRect();
-  var n={id:gid(),x:Math.max(0,Math.round(e.clientX-r.left)),y:Math.max(0,Math.round(e.clientY-r.top)),txt:''};
+  var n={id:gid(),x:Math.max(0,sn(e.clientX-r.left)),y:Math.max(0,sn(e.clientY-r.top)),txt:''};
   if(!p.fnotes)p.fnotes=[];p.fnotes.push(n);save();render();
   setTimeout(function(){var ed=canvas.querySelector('[data-nid="'+n.id+'"] .st2-ned');if(ed)ed.focus();},40);
  });
