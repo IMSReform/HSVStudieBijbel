@@ -19,5 +19,6 @@
  "background_color": "#08222c",
  "theme_color": "#08222c",
  "start_url": "./",
- "scope": "./"
+ "scope": "./",
+ "id": "/HSVStudieBijbel/"
 }

@@ -24,7 +24,7 @@ self.addEventListener('activate', function (event) {
       // Drop any caches left over from a previous version of this worker.
       return Promise.all(
         keys
-          .filter(function (k) { return k !== CACHE_NAME; })
+          .filter(function (k) { return k.indexOf('reforma-bible-cache') === 0 && k !== CACHE_NAME; })
           .map(function (k) { return caches.delete(k); })
       );
     }).then(function () {
