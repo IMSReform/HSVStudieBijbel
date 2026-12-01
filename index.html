@@ -35150,7 +35150,7 @@ var b1=mk('button',mode==='book'?'on':'');b1.textContent=_X('Choose book','Elegi
 var b2=mk('button',mode==='chap'?'on':'');b2.textContent=_X('Choose chapter','Elegir cap\u00edtulo')+' \u00b7 '+locBookAbbr(BOOKS[bi]);
 b1.onclick=function(){ge('pickerTitle').textContent=T('pick_book');renderPickerBooks();};
 b2.onclick=function(){ge('pickerTitle').textContent=locBookName(BOOKS[bi]);renderPickerChaps(bi);};
-d.appendChild(b1);d.appendChild(b2);body.insertBefore(d,body.firstChild);}
+d.appendChild(b1);d.appendChild(b2);var tr=body.querySelector('.tchip-row');if(tr&&tr.parentNode===body)body.insertBefore(d,tr.nextSibling);else body.insertBefore(d,body.firstChild);}
 function two(bi){var body=ge('pickerBody');
 _ob();var L=mk('div','pk-l');while(body.firstChild)L.appendChild(body.firstChild);
 Array.prototype.forEach.call(L.querySelectorAll('.book-btn'),function(x){x.classList.remove('sel');});
@@ -36019,7 +36019,7 @@ attach();
   n.classList.add('navfull');
  }
  var st=document.createElement('style');
- st.textContent='nav.nav.navfull{gap:6px!important;padding:0 14px!important}nav.nav.navfull .nb{min-width:0;padding:6px 9px}nav.nav .nbx svg{width:22px;height:22px}';
+ st.textContent='nav.nav.navfull{width:min(1240px,calc(100% - 48px))!important;max-width:none!important;gap:0!important;justify-content:space-around!important;padding:0 24px!important}nav.nav.navfull .nb{min-width:0;padding:6px 10px;flex:0 1 auto}nav.nav .nbx svg{width:22px;height:22px}';
  document.head.appendChild(st);
  var t=null;function later(){clearTimeout(t);t=setTimeout(build,120);}
  if(MQ){MQ.addListener?MQ.addListener(later):MQ.addEventListener('change',later);}
