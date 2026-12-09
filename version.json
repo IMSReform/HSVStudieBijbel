@@ -1,12 +1,19 @@
 {
- "v": "20261209a",
+ "v": "20261209b",
  "notes": {
-  "nl": "• Op de Mac (muis): tekst selecteren in het splitscreen werkt nu weer",
-  "en": "• On Mac (mouse): selecting text in the split screen works again",
-  "es": "• En Mac (ratón): ya se puede seleccionar texto en la pantalla dividida",
-  "de": "• Am Mac (Maus): Text im Splitscreen lässt sich wieder markieren"
+  "nl": "• Nieuwe EGW-citaten bij Ezechiël (1:8, 36:26 en 37:1) uit het Bijbelkommentaar",
+  "en": "• New EGW quotes at Ezekiel (1:8, 36:26 and 37:1) from the Bible Commentary",
+  "es": "• Nuevas citas de EGW en Ezequiel (1:8, 36:26 y 37:1) del Comentario bíblico",
+  "de": "• Neue EGW-Zitate bei Hesekiel (1:8, 36:26 und 37:1) aus dem Bibelkommentar"
  },
  "log": [
+  {
+   "v": "20261209b",
+   "nl": "• Nieuwe EGW-citaten bij Ezechiël (1:8, 36:26 en 37:1) uit het Bijbelkommentaar",
+   "en": "• New EGW quotes at Ezekiel (1:8, 36:26 and 37:1) from the Bible Commentary",
+   "es": "• Nuevas citas de EGW en Ezequiel (1:8, 36:26 y 37:1) del Comentario bíblico",
+   "de": "• Neue EGW-Zitate bei Hesekiel (1:8, 36:26 und 37:1) aus dem Bibelkommentar"
+  },
   {
    "v": "20261209a",
    "nl": "• Op de Mac (muis): tekst selecteren in het splitscreen werkt nu weer",
