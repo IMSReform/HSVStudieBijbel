@@ -37114,7 +37114,7 @@ window.closeWcsPresenter=closePres;
 <script src="data/egw_gospels2.js" defer></script><script src="data/egw_nl_pp.js" defer></script><script src="data/egw_pp_en.js" defer></script><script src="data/egw_nl_pk.js" defer></script><script src="data/egw_pk_en.js" defer></script><script src="data/egw_nl_aa.js" defer></script><script src="data/egw_aa_en.js" defer></script><script src="data/egw_nl_gc.js" defer></script><script src="data/egw_gc_en.js" defer></script>
 <script>/*UPDBANNER*/
 (function(){
-var BUILD='20261209b';
+var BUILD='20261209c';
 window.__BUILD=BUILD;
 var TX={
  t:{en:'New version available',nl:'Nieuwe versie beschikbaar',es:'Nueva versión disponible',de:'Neue Version verfügbar'},
@@ -37167,5 +37167,16 @@ window.checkForUpdate=check;
 })();
 </script>
 <script>/*DIAG*/(function(){var c=0,t=0;document.addEventListener('click',function(e){var h=e.target.closest&&e.target.closest('.hdr');if(!h)return;var n=Date.now();if(n-t>2500)c=0;t=n;if(++c<5)return;c=0;try{var p=document.createElement('div');p.style.cssText='position:fixed;left:0;bottom:0;width:1px;height:0;visibility:hidden';document.body.appendChild(p);var pb=p.getBoundingClientRect().bottom;document.body.removeChild(p);var q=document.createElement('div');q.style.cssText='position:fixed;left:0;top:0;width:1px;height:0;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);visibility:hidden';document.body.appendChild(q);var cs=getComputedStyle(q);var st=cs.paddingTop,sb=cs.paddingBottom;document.body.removeChild(q);var bb=document.body.getBoundingClientRect();var tx=['build '+(window.__BUILD||'?'),'inner '+innerWidth+'x'+innerHeight+' vh '+Math.round(window.__vh||0),'screen '+screen.width+'x'+screen.height,'visualViewport '+(window.visualViewport?Math.round(visualViewport.width)+'x'+Math.round(visualViewport.height)+' top '+Math.round(visualViewport.offsetTop):'-'),'safe top '+st+' bottom '+sb,'fixed-bottom '+Math.round(pb),'body '+Math.round(bb.top)+'..'+Math.round(bb.bottom),'standalone '+navigator.standalone+' / dm '+(matchMedia('(display-mode: standalone)').matches),'dpr '+devicePixelRatio,'UA '+navigator.userAgent.slice(0,90)].join('\n');var d=document.createElement('pre');d.style.cssText='position:fixed;left:8px;right:8px;top:90px;z-index:2147483600;background:#000;color:#0f0;font:12px/1.4 monospace;padding:10px;border-radius:10px;white-space:pre-wrap';d.textContent=tx+'\n\n(tik om te sluiten)';d.onclick=function(){d.remove();};document.body.appendChild(d);}catch(x){}},true);})();</script>
+<style id="tp-plain">
+#topicsPanel .tp-item{padding:18px 4px!important}
+#topicsPanel .tp-item.tp-quote{border-left:none!important;margin-left:0!important;padding-left:4px!important}
+#topicsPanel .tp-ih{gap:8px;margin-bottom:8px}
+#topicsPanel .tp-ref2{font-size:12.5px!important;letter-spacing:.7px;text-transform:uppercase}
+#topicsPanel .tp-itxt{font-family:Georgia,'Times New Roman',serif!important;font-size:17px;line-height:1.8;color:var(--ink1,#222);-webkit-user-select:text;user-select:text}
+#topicsPanel .tp-quote .tp-itxt{font-style:italic}
+#topicsPanel .tp-acts{opacity:.4;transition:opacity .15s}
+#topicsPanel .tp-item:hover .tp-acts,#topicsPanel .tp-item:focus-within .tp-acts{opacity:1}
+#topicsPanel .tp2-grip{opacity:.6;font-size:17px}
+</style>
 </body>
 </html>

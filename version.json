@@ -1,12 +1,21 @@
 {
- "v": "20261209b",
+ "v": "20261209c",
  "notes": {
-  "nl": "• Nieuwe EGW-citaten bij Ezechiël (1:8, 36:26 en 37:1) uit het Bijbelkommentaar",
-  "en": "• New EGW quotes at Ezekiel (1:8, 36:26 and 37:1) from the Bible Commentary",
-  "es": "• Nuevas citas de EGW en Ezequiel (1:8, 36:26 y 37:1) del Comentario bíblico",
-  "de": "• Neue EGW-Zitate bei Hesekiel (1:8, 36:26 und 37:1) aus dem Bibelkommentar"
+  "nl": "Thema's: teksten en citaten als gewone tekst, mooiere layout",
+  "en": "Topics: verses and quotes as plain text, nicer layout",
+  "es": "Temas: versículos y citas como texto, mejor diseño",
+  "de": "Themen: Verse und Zitate als einfacher Text, schöneres Layout"
  },
  "log": [
+  {
+   "v": "20261209c",
+   "notes": {
+    "nl": "Thema's: teksten en citaten als gewone tekst, mooiere layout",
+    "en": "Topics: verses and quotes as plain text, nicer layout",
+    "es": "Temas: versículos y citas como texto, mejor diseño",
+    "de": "Themen: Verse und Zitate als einfacher Text, schöneres Layout"
+   }
+  },
   {
    "v": "20261209b",
    "nl": "• Nieuwe EGW-citaten bij Ezechiël (1:8, 36:26 en 37:1) uit het Bijbelkommentaar",
