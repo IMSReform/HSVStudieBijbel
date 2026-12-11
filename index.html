@@ -38544,5 +38544,84 @@ window.lsMenuItem=function(){
 body.dark #topicsPanel .tp-item{background:#1c3340!important;border-color:#2c4a58!important}
 body.dark #topicsPanel .tp-item.tp-quote{background:#16262d!important;border-color:#2c4a52!important}
 </style>
+<script>/*FONTSANS*/
+(function(){
+var KEY='rbFont',FF='Roboto,system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif',cur='serif';
+var LB={en:['Font','Serif','Sans-serif'],nl:['Lettertype','Serif','Sans-serif'],es:['Tipo de letra','Serif','Sans-serif'],de:['Schriftart','Serif','Sans-serif']};
+function lang(){try{return LANG;}catch(e){return 'en';}}
+function splitSel(t){var out=[],d=0,b=0,s='';for(var i=0;i<t.length;i++){var c=t[i];if(c==='(')d++;else if(c===')')d--;else if(c==='[')b++;else if(c===']')b--;if(c===','&&!d&&!b){out.push(s);s='';}else s+=c;}if(s.trim())out.push(s);return out;}
+function build(){
+ var sel=[];
+ function walk(rules){for(var i=0;i<rules.length;i++){var r=rules[i];
+  if(r.cssRules&&r.selectorText===undefined){walk(r.cssRules);continue;}
+  if(r.style&&r.selectorText){var ff=r.style.fontFamily||'';if(/georgia/i.test(ff)&&!/ezra|sbl|gentium|hebrew|greek|dancing/i.test(ff)){splitSel(r.selectorText).forEach(function(p){if(p.trim())sel.push('html[data-font="sans"] '+p.trim());});}}}}
+ for(var k=0;k<document.styleSheets.length;k++){var sh=document.styleSheets[k];try{if(sh.ownerNode&&sh.ownerNode.id==='fontSansCss')continue;walk(sh.cssRules);}catch(e){}}
+ sel.push('html[data-font="sans"] [style*="Georgia"]');
+ return sel.join(',')+'{font-family:'+FF+'!important}';
+}
+function apply(k){
+ cur=k==='sans'?'sans':'serif';
+ var old=document.getElementById('fontSansCss');if(old)old.remove();
+ if(cur==='sans'){document.documentElement.setAttribute('data-font','sans');var st=document.createElement('style');st.id='fontSansCss';st.textContent=build();document.head.appendChild(st);}
+ else document.documentElement.removeAttribute('data-font');
+ try{localStorage.setItem(KEY,cur);}catch(e){}
+ document.querySelectorAll('#fontRow .sd-lb').forEach(function(b){b.classList.toggle('on',b.dataset.k===cur);});
+}
+function row(){
+ var lb=document.getElementById('sdFontLbl');if(!lb||document.getElementById('fontRow'))return;
+ var sec=lb.closest('.sd-sec');if(!sec)return;
+ var n=document.createElement('div');n.className='sd-sec';n.id='fontRow';
+ var l=document.createElement('div');l.className='sd-lbl';l.id='fontRowLbl';
+ var w=document.createElement('div');w.className='sd-lang';
+ ['serif','sans'].forEach(function(k){var b=document.createElement('button');b.type='button';b.className='sd-lb'+(k===cur?' on':'');b.dataset.k=k;b.onclick=function(){apply(k);};w.appendChild(b);});
+ n.appendChild(l);n.appendChild(w);sec.parentNode.insertBefore(n,sec.nextSibling);labels();
+}
+function labels(){var t=LB[lang()]||LB.en,l=document.getElementById('fontRowLbl');if(l)l.textContent=t[0];document.querySelectorAll('#fontRow .sd-lb').forEach(function(b){b.textContent=b.dataset.k==='sans'?t[2]:t[1];});}
+var saved='serif';try{saved=localStorage.getItem(KEY)||'serif';}catch(e){}
+cur=saved;
+row();setTimeout(row,1500);
+if(saved==='sans'){apply('sans');setTimeout(function(){apply('sans');},1800);}
+var tl=window.setLang;
+if(typeof tl==='function'){window.setLang=setLang=function(){var r=tl.apply(this,arguments);try{labels();}catch(e){}return r;};}
+window.setAppFont=apply;
+})();
+</script>
+<script>/*PULLOPT*/
+(function(){
+var KEY='rbPull',cur='auto',tm=null,html=document.documentElement;
+var LB={en:['Split-screen button','Show','Auto','Hide'],nl:['Splitscreen-knop','Tonen','Auto','Verbergen'],es:['Botón de pantalla dividida','Mostrar','Auto','Ocultar'],de:['Split-Screen-Knopf','Zeigen','Auto','Ausblenden']};
+var st=document.createElement('style');
+st.textContent='html[data-pull="hide"] .split-pull{display:none!important}html[data-pull="auto"] .split-pull{transition:opacity .45s ease,bottom .3s cubic-bezier(.4,0,.2,1)!important}html[data-pull="auto"].pull-idle .split-pull{opacity:0!important;pointer-events:none!important}';
+document.head.appendChild(st);
+function lang(){try{return LANG;}catch(e){return 'en';}}
+function idle(){html.classList.add('pull-idle');}
+function wake(){html.classList.remove('pull-idle');clearTimeout(tm);if(cur==='auto')tm=setTimeout(idle,3000);}
+function apply(k){
+ cur=(k==='show'||k==='hide')?k:'auto';
+ html.setAttribute('data-pull',cur);
+ try{localStorage.setItem(KEY,cur);}catch(e){}
+ clearTimeout(tm);html.classList.remove('pull-idle');
+ if(cur==='auto')tm=setTimeout(idle,3000);
+ document.querySelectorAll('#pullRow .sd-lb').forEach(function(b){b.classList.toggle('on',b.dataset.k===cur);});
+}
+function labels(){var t=LB[lang()]||LB.en,l=document.getElementById('pullRowLbl');if(l)l.textContent=t[0];document.querySelectorAll('#pullRow .sd-lb').forEach(function(b){b.textContent=t[{show:1,auto:2,hide:3}[b.dataset.k]];});}
+function row(){
+ if(document.getElementById('pullRow'))return;
+ var anchor=document.getElementById('fontRow')||(document.getElementById('sdFontLbl')&&document.getElementById('sdFontLbl').closest('.sd-sec'));if(!anchor)return;
+ var n=document.createElement('div');n.className='sd-sec';n.id='pullRow';
+ var l=document.createElement('div');l.className='sd-lbl';l.id='pullRowLbl';
+ var w=document.createElement('div');w.className='sd-lang';
+ ['show','auto','hide'].forEach(function(k){var b=document.createElement('button');b.type='button';b.className='sd-lb'+(k===cur?' on':'');b.dataset.k=k;b.onclick=function(){apply(k);};w.appendChild(b);});
+ n.appendChild(l);n.appendChild(w);anchor.parentNode.insertBefore(n,anchor.nextSibling);labels();
+}
+var saved='auto';try{saved=localStorage.getItem(KEY)||'auto';}catch(e){}
+cur=saved;apply(saved);
+document.addEventListener('pointerdown',function(){if(cur==='auto')wake();},true);
+document.addEventListener('touchstart',function(){if(cur==='auto')wake();},{passive:true,capture:true});
+row();setTimeout(row,1600);
+var tl=window.setLang;
+if(typeof tl==='function'){window.setLang=setLang=function(){var r=tl.apply(this,arguments);try{labels();}catch(e){}return r;};}
+})();
+</script>
 </body>
 </html>
