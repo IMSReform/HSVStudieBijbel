@@ -1,10 +1,10 @@
 {
- "v": "20261212p",
+ "v": "20261212r",
  "notes": {
-  "nl": "Pen: geen tekstselectie meer tijdens schrijven",
-  "en": "Pen: no text selection while writing",
-  "es": "Lápiz: sin selección de texto al escribir",
-  "de": "Stift: keine Textauswahl beim Schreiben"
+  "nl": "SDA-commentaar netjes opgemaakt (geen PDF-regelbreuken meer)",
+  "en": "SDA commentary cleanly formatted",
+  "es": "Comentario ASD con formato limpio",
+  "de": "SDA-Kommentar sauber formatiert"
  },
  "log": [
   {
