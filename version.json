@@ -1,10 +1,10 @@
 {
- "v": "20261211e",
+ "v": "20261211i",
  "notes": {
-  "nl": "Commentaar-tabs: alle namen wit, gekozen tab met donkerblauwe achtergrond.",
-  "en": "Commentary tabs: all names white, selected tab on a darker blue background.",
-  "es": "Pestañas de comentarios: todos los nombres en blanco, la seleccionada sobre fondo azul más oscuro.",
-  "de": "Kommentar-Tabs: alle Namen weiß, die gewählte auf dunklerem Blau."
+  "nl": "Achtergrond: eigen onderwerpen van het boek komen bovenaan, heiligdom-kaarten blijven.",
+  "en": "Background: the book’s own topics appear first, sanctuary cards stay.",
+  "es": "Antecedentes: los temas del libro van primero; las tarjetas del santuario se mantienen.",
+  "de": "Hintergrund: die Themen des Buches zuerst, Heiligtumskarten bleiben."
  },
  "log": [
   {
@@ -402,6 +402,42 @@
     "en": "New: SDA Bible Commentary on John with introduction.",
     "es": "Nuevo: Comentario Bíblico ASD de Juan con introducción.",
     "de": "Neu: Adventistischer Bibelkommentar zu Johannes mit Einleitung (Englisch)."
+   }
+  },
+  {
+   "v": "20261211e",
+   "notes": {
+    "nl": "Commentaar-tabs: alle namen wit, gekozen tab met donkerblauwe achtergrond.",
+    "en": "Commentary tabs: all names white, selected tab on a darker blue background.",
+    "es": "Pestañas de comentarios: todos los nombres en blanco, la seleccionada sobre fondo azul más oscuro.",
+    "de": "Kommentar-Tabs: alle Namen weiß, die gewählte auf dunklerem Blau."
+   }
+  },
+  {
+   "v": "20261211f",
+   "notes": {
+    "nl": "Nieuw: SDA-commentaar op Matteüs (Engels), intro in het Nederlands, extra onderwerpen onder Achtergrond.",
+    "en": "New: SDA Bible Commentary on Matthew, introduction, and extra topics under Background.",
+    "es": "Nuevo: Comentario Bíblico ASD de Mateo, introducción y temas extra en Antecedentes.",
+    "de": "Neu: Adventistischer Bibelkommentar zu Matthäus, Einleitung und Zusatzthemen unter Hintergrund."
+   }
+  },
+  {
+   "v": "20261211g",
+   "notes": {
+    "nl": "Commentaar-tabbalk: felle turquoise, gekozen tab oranje, dunne donkergrijze lijn.",
+    "en": "Commentary tab bar: vivid teal, selected tab orange, thin dark-grey line.",
+    "es": "Barra de pestañas: turquesa vivo, pestaña seleccionada naranja, línea gris oscura fina.",
+    "de": "Kommentar-Tableiste: kräftiges Türkis, gewählter Tab orange, dünne dunkelgraue Linie."
+   }
+  },
+  {
+   "v": "20261211h",
+   "notes": {
+    "nl": "Achtergrond bij Matteüs toont alleen de eigen onderwerpen (geen heiligdom-kaarten).",
+    "en": "Background for Matthew shows only its own topics (no sanctuary cards).",
+    "es": "Antecedentes de Mateo muestra solo sus propios temas.",
+    "de": "Hintergrund bei Matthäus zeigt nur die eigenen Themen."
    }
   }
  ]
