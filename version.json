@@ -1,10 +1,10 @@
 {
- "v": "20261211i",
+ "v": "20261211l",
  "notes": {
-  "nl": "Achtergrond: eigen onderwerpen van het boek komen bovenaan, heiligdom-kaarten blijven.",
-  "en": "Background: the book’s own topics appear first, sanctuary cards stay.",
-  "es": "Antecedentes: los temas del libro van primero; las tarjetas del santuario se mantienen.",
-  "de": "Hintergrund: die Themen des Buches zuerst, Heiligtumskarten bleiben."
+  "nl": "Splitscreen onthoudt de inhoud (vertaling of commentaar en gekozen tab), niet of hij open is.",
+  "en": "Split screen remembers its content (translation or commentary and tab), not whether it is open.",
+  "es": "La pantalla dividida recuerda su contenido (traducción o comentario y pestaña).",
+  "de": "Der geteilte Bildschirm merkt sich den Inhalt (Übersetzung oder Kommentar und Tab)."
  },
  "log": [
   {
@@ -438,6 +438,33 @@
     "en": "Background for Matthew shows only its own topics (no sanctuary cards).",
     "es": "Antecedentes de Mateo muestra solo sus propios temas.",
     "de": "Hintergrund bei Matthäus zeigt nur die eigenen Themen."
+   }
+  },
+  {
+   "v": "20261211i",
+   "notes": {
+    "nl": "Achtergrond: eigen onderwerpen van het boek komen bovenaan, heiligdom-kaarten blijven.",
+    "en": "Background: the book’s own topics appear first, sanctuary cards stay.",
+    "es": "Antecedentes: los temas del libro van primero; las tarjetas del santuario se mantienen.",
+    "de": "Hintergrund: die Themen des Buches zuerst, Heiligtumskarten bleiben."
+   }
+  },
+  {
+   "v": "20261211j",
+   "notes": {
+    "nl": "Nieuw: SDA-commentaar op Markus (Engels), intro in het Nederlands, extra onderwerpen onder Achtergrond.",
+    "en": "New: SDA Bible Commentary on Markus, introduction, and extra topics under Background.",
+    "es": "Nuevo: Comentario Bíblico ASD de Markus, introducción y temas extra en Antecedentes.",
+    "de": "Neu: Adventistischer Bibelkommentar zu Markus, Einleitung und Zusatzthemen unter Hintergrund."
+   }
+  },
+  {
+   "v": "20261211k",
+   "notes": {
+    "nl": "Nieuw: SDA-commentaar op Lukas (Engels), intro in het Nederlands, extra onderwerpen onder Achtergrond.",
+    "en": "New: SDA Bible Commentary on Lukas, introduction, and extra topics under Background.",
+    "es": "Nuevo: Comentario Bíblico ASD de Lukas, introducción y temas extra en Antecedentes.",
+    "de": "Neu: Adventistischer Bibelkommentar zu Lukas, Einleitung und Zusatzthemen unter Hintergrund."
    }
   }
  ]
