@@ -1,10 +1,10 @@
 {
- "v": "20261212w",
+ "v": "20261212x",
  "notes": {
-  "nl": "SSL-notities per taal gescheiden (NL/ES) en veilig samenvoegen bij Drive-sync",
-  "en": "Sabbath School notes kept per language; safe merge on Drive sync",
-  "es": "Notas de Escuela Sabática separadas por idioma; fusión segura con Drive",
-  "de": "Sabbatschul-Notizen pro Sprache getrennt; sicheres Zusammenführen bei Drive-Sync"
+  "nl": "Thema-blokken (Bijbel/Notities) verslepen via het label werkt nu",
+  "en": "Topic blocks can be dragged by their tab label",
+  "es": "Los bloques de tema se pueden arrastrar por su etiqueta",
+  "de": "Themenblöcke lassen sich am Etikett ziehen"
  },
  "log": [
   {

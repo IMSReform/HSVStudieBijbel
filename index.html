@@ -47024,7 +47024,7 @@ function decTopic(body){
   var h=c.querySelector('.tp-ih');if(!h)return;
   h.insertBefore(el('span','tp2-grip','⋮⋮'),h.firstChild);
   h.style.touchAction='none';h.classList.add('tp2-h');
-  h.addEventListener('pointerdown',function(e){
+  var _tpst=function(e){
    if(e.target.closest&&e.target.closest('.tp-acts'))return;
    if(e.button!=null&&e.button>0)return;
    e.preventDefault();try{h.setPointerCapture(e.pointerId);}catch(_){}
@@ -47053,7 +47053,10 @@ function decTopic(body){
     }
    }
    h.addEventListener('pointermove',mvf);h.addEventListener('pointerup',up);h.addEventListener('pointercancel',up);
-  });
+  };
+  h.addEventListener('pointerdown',_tpst);
+  /*TAGDRAG*/c.addEventListener('pointerdown',function(e){if(e.target===c&&e.clientY<c.getBoundingClientRect().top+3)_tpst(e);});
+  c.addEventListener('touchstart',function(e){var t=e.touches&&e.touches[0];if(e.target===c&&t&&t.clientY<c.getBoundingClientRect().top+3&&e.cancelable)e.preventDefault();},{passive:false});
  });
 }
 function process(body){
@@ -47989,7 +47992,7 @@ window.closeWcsPresenter=closePres;
 <script src="data/egw_gospels2.js" defer></script><script src="data/egw_nl_pp.js" defer></script><script src="data/egw_pp_en.js" defer></script><script src="data/egw_nl_pk.js" defer></script><script src="data/egw_pk_en.js" defer></script><script src="data/egw_nl_aa.js" defer></script><script src="data/egw_aa_en.js" defer></script><script src="data/egw_nl_gc.js" defer></script><script src="data/egw_gc_en.js" defer></script>
 <script>/*UPDBANNER*/
 (function(){
-var BUILD='20261212w';
+var BUILD='20261212x';
 window.__BUILD=BUILD;
 var TX={
  t:{en:'New version available',nl:'Nieuwe versie beschikbaar',es:'Nueva versión disponible',de:'Neue Version verfügbar'},
