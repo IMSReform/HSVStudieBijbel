@@ -1,10 +1,10 @@
 {
- "v": "20261211l",
+ "v": "20261211q",
  "notes": {
-  "nl": "Splitscreen onthoudt de inhoud (vertaling of commentaar en gekozen tab), niet of hij open is.",
-  "en": "Split screen remembers its content (translation or commentary and tab), not whether it is open.",
-  "es": "La pantalla dividida recuerda su contenido (traducción o comentario y pestaña).",
-  "de": "Der geteilte Bildschirm merkt sich den Inhalt (Übersetzung oder Kommentar und Tab)."
+  "nl": "Nieuw: SDA-commentaar (Engels) en intro (Engels) voor Psalmen, Jesaja, Jeremia, Klaagliederen en Ezechiël.",
+  "en": "New: SDA Bible Commentary and introductions for Psalms, Isaiah, Jeremiah, Lamentations and Ezekiel.",
+  "es": "Nuevo: Comentario Bíblico ASD e introducciones de Salmos, Isaías, Jeremías, Lamentaciones y Ezequiel.",
+  "de": "Neu: Adventistischer Bibelkommentar und Einleitungen zu Psalmen, Jesaja, Jeremia, Klagelieder und Hesekiel."
  },
  "log": [
   {
@@ -465,6 +465,51 @@
     "en": "New: SDA Bible Commentary on Lukas, introduction, and extra topics under Background.",
     "es": "Nuevo: Comentario Bíblico ASD de Lukas, introducción y temas extra en Antecedentes.",
     "de": "Neu: Adventistischer Bibelkommentar zu Lukas, Einleitung und Zusatzthemen unter Hintergrund."
+   }
+  },
+  {
+   "v": "20261211l",
+   "notes": {
+    "nl": "Splitscreen onthoudt de inhoud (vertaling of commentaar en gekozen tab), niet of hij open is.",
+    "en": "Split screen remembers its content (translation or commentary and tab), not whether it is open.",
+    "es": "La pantalla dividida recuerda su contenido (traducción o comentario y pestaña).",
+    "de": "Der geteilte Bildschirm merkt sich den Inhalt (Übersetzung oder Kommentar und Tab)."
+   }
+  },
+  {
+   "v": "20261211m",
+   "notes": {
+    "nl": "Achtergrond: 6 artikelen (tussentestamentaire periode, Romeinse geschiedenis, vroege kerk, evangelieharmonie, middeleeuwse kerk, Patmos) per thema met \"Toon meer\", bij alle NT-boeken.",
+    "en": "Background: 6 articles (between the Testaments, Roman history, early church, gospel harmony, medieval church, Patmos) by theme with \"Show more\", for all NT books.",
+    "es": "Antecedentes: 6 artículos por temas con \"Mostrar más\" en todos los libros del NT.",
+    "de": "Hintergrund: 6 Artikel nach Themen mit \"Mehr anzeigen\" bei allen NT-Büchern."
+   }
+  },
+  {
+   "v": "20261211n",
+   "notes": {
+    "nl": "Gekozen commentaar-tab: donkerblauw.",
+    "en": "Selected commentary tab: dark blue.",
+    "es": "Pestaña de comentario seleccionada: azul oscuro.",
+    "de": "Gewählter Kommentar-Tab: dunkelblau."
+   }
+  },
+  {
+   "v": "20261211o",
+   "notes": {
+    "nl": "Nieuw: SDA-commentaar (Engels) en intro voor Handelingen t/m Openbaring (behalve 2 Tessalonicenzen), extra onderwerpen onder Achtergrond.",
+    "en": "New: SDA Bible Commentary and introductions for Acts through Revelation (except 2 Thessalonians), extra topics under Background.",
+    "es": "Nuevo: Comentario Bíblico ASD e introducciones de Hechos a Apocalipsis (excepto 2 Tesalonicenses), temas extra en Antecedentes.",
+    "de": "Neu: Adventistischer Bibelkommentar und Einleitungen von Apostelgeschichte bis Offenbarung (außer 2. Thessalonicher), Zusatzthemen unter Hintergrund."
+   }
+  },
+  {
+   "v": "20261211p",
+   "notes": {
+    "nl": "Nederlandse intro (titel, auteurschap, setting, thema) voor Handelingen t/m Openbaring.",
+    "en": "Dutch introductions for Acts to Revelation.",
+    "es": "Introducciones en neerlandés de Hechos a Apocalipsis.",
+    "de": "Niederländische Einleitungen für Apostelgeschichte bis Offenbarung."
    }
   }
  ]
