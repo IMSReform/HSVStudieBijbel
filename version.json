@@ -1,10 +1,10 @@
 {
- "v": "20261213m",
+ "v": "20261213n",
  "notes": {
-  "nl": "Nieuwe terug-knop: ga terug naar je vorige plek (hoofdstuk + commentaar/Bijbel)",
-  "en": "New back button: return to your previous place (chapter + commentary/Bible)",
-  "es": "Nuevo botón atrás: vuelve a tu lugar anterior",
-  "de": "Neue Zurück-Taste: zur vorigen Stelle zurück"
+  "nl": "SSL: SDA-bijbelcommentaar als blok-type (kiesbaar en toevoegbaar via Commentaar)",
+  "en": "SSL: SDA Bible Commentary as a block type",
+  "es": "ELS: Comentario bíblico ASD como tipo de bloque",
+  "de": "SSL: SDA-Bibelkommentar als Blocktyp"
  },
  "log": [
   {
