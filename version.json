@@ -1,10 +1,10 @@
 {
- "v": "20261213b",
+ "v": "20261213d",
  "notes": {
-  "nl": "SDA-commentaar: trefwoorden vet in donkerblauw, vers turquoise",
-  "en": "SDA commentary: key phrases bold dark blue, verse in turquoise",
-  "es": "Comentario ASD: frases clave en negrita azul oscuro, versículo turquesa",
-  "de": "SDA-Kommentar: Stichwörter fett dunkelblau, Vers türkis"
+  "nl": "SSL: notities/Bijbelblokken binnen dezelfde plek omwisselen door te slepen",
+  "en": "SSL: reorder note blocks within the same spot by dragging",
+  "es": "ELS: reordenar bloques arrastrando",
+  "de": "SSL: Blöcke per Ziehen umordnen"
  },
  "log": [
   {
