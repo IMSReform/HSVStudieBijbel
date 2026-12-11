@@ -41218,6 +41218,7 @@ function _carry(w,l){try{if(!w||!l||!Array.isArray(w.items)||!Array.isArray(l.it
 function _mt(a,b){var o=Object.assign({},a);Object.keys(b).forEach(function(id){var x=a[id],y=b[id];if(!x||!y){o[id]=y||x;return;}var yw=((y.ts||0)>=(x.ts||0));var w=yw?y:x,l=yw?x:y;_carry(w,l);o[id]=w;});return o;}function _mf(a,b){var seen={},out=[];(Array.isArray(a)?a:[]).concat(Array.isArray(b)?b:[]).forEach(function(f){if(!f||!f.id)return;var i=seen[f.id];if(i==null){seen[f.id]=out.length;out.push(f);}else out[i]=f;});return out;}function _dm(a,b){if(_gdIsObj(a)&&_gdIsObj(b)){var o=Object.assign({},a);Object.keys(b).forEach(function(k){o[k]=(k in a)?_dm(a[k],b[k]):b[k];});return o;}if(Array.isArray(a)&&Array.isArray(b)){var seen={},out=[];a.concat(b).forEach(function(x){var q=JSON.stringify(x);if(!seen[q]){seen[q]=1;out.push(x);}});return out;}return (b==null||b==='')?a:b;}
   ['egwHl','introHl','studyNotes','aiNotes','topics'].forEach(function(k){if(L[k]||R[k])m[k]=(k==='topics')?_mt(L[k]==null?{}:L[k],R[k]==null?{}:R[k]):_dm(L[k]==null?{}:L[k],R[k]==null?{}:R[k]);});
   m.topicFolders=_mf(L.topicFolders,R.topicFolders);
+  /*LSMERGE*/try{(function(){var a=(L.lessons||{}),b=(R.lessons||{}),out=Object.assign({},b,a);out.data=Object.assign({},(b.data||{}));var ad=a.data||{};Object.keys(ad).forEach(function(k){var x=ad[k],y=out.data[k];if(!y){out.data[k]=x;return;}var o={};['notes','marks','ink'].forEach(function(f){var p=x[f]||{},q=y[f]||{},r=Object.assign({},q);Object.keys(p).forEach(function(kk){if(!(kk in r)||JSON.stringify(p[kk]).length>=JSON.stringify(r[kk]).length)r[kk]=p[kk];});o[f]=r;});out.data[k]=Object.assign({},y,x,o);});m.lessons=out;})();}catch(e){}
   m._lastSync=L._lastSync||0;if(L.lastPos)m.lastPos=L.lastPos;/*SYNCPOS*/
   settings=m;
   saveSettings();
@@ -47988,7 +47989,7 @@ window.closeWcsPresenter=closePres;
 <script src="data/egw_gospels2.js" defer></script><script src="data/egw_nl_pp.js" defer></script><script src="data/egw_pp_en.js" defer></script><script src="data/egw_nl_pk.js" defer></script><script src="data/egw_pk_en.js" defer></script><script src="data/egw_nl_aa.js" defer></script><script src="data/egw_aa_en.js" defer></script><script src="data/egw_nl_gc.js" defer></script><script src="data/egw_gc_en.js" defer></script>
 <script>/*UPDBANNER*/
 (function(){
-var BUILD='20261212u';
+var BUILD='20261212w';
 window.__BUILD=BUILD;
 var TX={
  t:{en:'New version available',nl:'Nieuwe versie beschikbaar',es:'Nueva versión disponible',de:'Neue Version verfügbar'},
@@ -48098,7 +48099,7 @@ window.lsUndoAll=function(){
  renderLesson();lsHBtn();
 };
 var pack=null,cur=0,rd={bi:0,ci:0},flashT=null;
-function ls_data(id){var s=st();if(!s.data[id])s.data[id]={notes:{},marks:{}};var d=s.data[id];if(!d.notes)d.notes={};if(!d.marks)d.marks={};return d;}
+function ls_data(id){var s=st();var _k=id+'@'+lg();if(!s.data[_k]){try{s.data[_k]=s.data[id]?JSON.parse(JSON.stringify(s.data[id])):{notes:{},marks:{}};}catch(e){s.data[_k]={notes:{},marks:{}};}}var d=s.data[_k];if(!d.notes)d.notes={};if(!d.marks)d.marks={};return d;}
 function loadPack(p,cb){
  var order=[lg()];if(order.indexOf('es')<0)order.push('es');if(order.indexOf('en')<0)order.push('en');if(order.indexOf('nl')<0)order.push('nl');
  window.SS=window.SS||{};
@@ -48265,7 +48266,7 @@ function lsFlash(f){
  if(first){try{first.scrollIntoView({behavior:'smooth',block:'center'});}catch(e){}}
  clearTimeout(flashT);flashT=setTimeout(function(){rows.forEach(function(r){r.style.transition='background 1.2s';r.style.background='';});},3500);
 }
-window.lsGo=function(r){rd.bi=r[0];rd.ci=r[1];renderLeft([r[2],r[3]||r[2]]);st().rd=[rd.bi,rd.ci];};
+window.lsGo=function(r){rd.bi=r[0];rd.ci=r[1];renderLeft([r[2],r[3]||r[2]]);st().rd=[rd.bi,rd.ci];lsPerSave();};
 function addPlus(parent,key){
  var d=ls_data(pack.id);
  parent.classList.add('ls-pl');parent._lsKey=key;
@@ -49073,7 +49074,7 @@ window.lsSearchAll=function(q){
     if(L.title&&hit(L.title)){les.push({kind:'l',pid:p.id,li:li,h:-1,lbl:pn+' · '+T('lesson')+' '+L.n,txt:L.title,pre:false,post:false});}
    });
    // notes
-   var nd=(st().data[p.id]||{}).notes||{};
+   var nd=(st().data[p.id+'@'+lg()]||{}).notes||{};
    Object.keys(nd).forEach(function(k){
     var n0=parseInt(k,10),li=byN[n0];if(li==null)return;
     var L=lessons[li],bi=parseInt(k.split(':')[1],10),hIdx=-1;
@@ -49273,7 +49274,7 @@ function renderLesson(){
  try{lsAutoMarks();}catch(e){}
  lsView='lesson';ge2('lessonMode').classList.remove('lsl');
  try{lsHInit();}catch(e){}
- try{var _s0=st();_s0.open=true;_s0.pack=pack.id;_s0.cur=cur;clearTimeout(window._lsSvT);window._lsSvT=setTimeout(function(){try{saveSettings();}catch(e){}},250);if(!window._lsPH){window._lsPH=1;var _fl=function(){try{if(lsView==='lesson'){st().sc=ge2('lessonPane').scrollTop;}saveSettings();}catch(e){}};window.addEventListener('pagehide',_fl);document.addEventListener('visibilitychange',function(){if(document.hidden)_fl();});}if(!window._lsScH){window._lsScH=1;document.addEventListener('pointerdown',function(e){var l=ge2('lsPickList');if(!l||l.style.display!=='block')return;if(e.target.closest&&(e.target.closest('#lsPickList')||e.target.closest('#lsPick')))return;l.style.display='none';},true);var _tm=null;ge2('lessonPane').addEventListener('scroll',function(){if(lsView!=='lesson')return;clearTimeout(_tm);_tm=setTimeout(function(){st().sc=ge2('lessonPane').scrollTop;lsSave();},400);},{passive:true});}}catch(e){}
+ try{var _s0=st();_s0.open=true;_s0.pack=pack.id;_s0.cur=cur;lsPerSave();clearTimeout(window._lsSvT);window._lsSvT=setTimeout(function(){try{saveSettings();}catch(e){}},250);if(!window._lsPH){window._lsPH=1;var _fl=function(){try{if(lsView==='lesson'){st().sc=ge2('lessonPane').scrollTop;}saveSettings();}catch(e){}};window.addEventListener('pagehide',_fl);document.addEventListener('visibilitychange',function(){if(document.hidden)_fl();});}if(!window._lsScH){window._lsScH=1;document.addEventListener('pointerdown',function(e){var l=ge2('lsPickList');if(!l||l.style.display!=='block')return;if(e.target.closest&&(e.target.closest('#lsPickList')||e.target.closest('#lsPick')))return;l.style.display='none';},true);var _tm=null;ge2('lessonPane').addEventListener('scroll',function(){if(lsView!=='lesson')return;clearTimeout(_tm);_tm=setTimeout(function(){st().sc=ge2('lessonPane').scrollTop;lsSave();lsPerSave();},400);},{passive:true});}}catch(e){}
  var L=pack.data.lessons[cur],box=ge2('lsContent'),pane=ge2('lessonPane'),sc=pane.scrollTop;
  box.innerHTML='';
  ge2('lsPickLbl').textContent=T('lesson')+' '+L.n+(L.title?' — '+L.title:'');
@@ -49360,6 +49361,7 @@ window.openLessons=function(){
  if(s.open&&s.pack){var _pp=null;LS_PACKS.forEach(function(x){if(x.id===s.pack)_pp=x;});if(_pp){lsOpenPack(_pp,false,true);return;}}
  lsShowLib();
 };
+function lsPerSave(){try{var s=st();if(!pack)return;var m=JSON.parse(localStorage.getItem('rbLsPer')||'{}')||{};m[pack.id]={cur:s.cur,sc:s.sc||0,rd:s.rd||null};localStorage.setItem('rbLsPer',JSON.stringify(m));}catch(e){}}
 function lsOpenPack(p,reset,keep){
  var s=st();if(!keep&&!reset&&s.pack===p.id&&s.cur!=null)keep=true;ge2('lsContent').innerHTML='<div class="ls-empty">'+T('loading')+'</div>';
  loadPack(p,function(data){
@@ -49368,7 +49370,12 @@ function lsOpenPack(p,reset,keep){
   var _n=new Date(),_t=_n.getFullYear()+'-'+('0'+(_n.getMonth()+1)).slice(-2)+'-'+('0'+_n.getDate()).slice(-2),_ix=-1;
   data.lessons.forEach(function(L,i){if(_ix<0&&L.iso&&L.iso>=_t)_ix=i;});
   if(_ix<0&&data.lessons[data.lessons.length-1].iso&&data.lessons[data.lessons.length-1].iso<_t)_ix=data.lessons.length-1;
-  if(keep&&s.cur!=null&&s.cur>=0&&s.cur<data.lessons.length){cur=s.cur;}
+  var _pm={};try{_pm=JSON.parse(localStorage.getItem('rbLsPer')||'{}')||{};}catch(e){}
+  var _mm=_pm[p.id]||null,_fi=data.lessons[0]&&data.lessons[0].iso,_isCur=false;
+  if(_ix>=0&&_fi){var _fd=new Date(_fi+'T00:00:00');_fd.setDate(_fd.getDate()-7);_isCur=new Date(_t+'T00:00:00')>=_fd;}
+  if(_isCur){cur=_ix;if(_mm&&_mm.cur===_ix){s.rd=_mm.rd||null;s.sc=_mm.sc||0;keep=true;}else{s.rd=null;s.sc=0;keep=false;}s.cur=_ix;}
+  else if(_mm&&_mm.cur!=null&&_mm.cur>=0&&_mm.cur<data.lessons.length){cur=_mm.cur;s.cur=cur;s.rd=_mm.rd||null;s.sc=_mm.sc||0;keep=true;}
+  else if(keep&&s.cur!=null&&s.cur>=0&&s.cur<data.lessons.length){cur=s.cur;}
   else if(_ix>=0){cur=_ix;s.cur=_ix;s.rd=null;}
   else if(reset){cur=0;s.cur=0;s.rd=null;}else cur=Math.min(s.cur!=null?s.cur:0,data.lessons.length-1);
   if(s.rd&&s.rd.length===2){rd.bi=s.rd[0];rd.ci=s.rd[1];renderLeft();}else{rd.bi=CUR.bi;rd.ci=CUR.ci;}
