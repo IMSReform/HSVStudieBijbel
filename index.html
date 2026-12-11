@@ -22695,13 +22695,13 @@ function buildAC(el,vi,bi,ci,txt){
  var egwContainer=mk('div','');egwContainer.style.cssText='font-family:Roboto,system-ui,sans-serif;font-size:var(--cfs,14px);line-height:1.8;color:var(--ink1)';
  if(egwTitle){
  var titleEl=mk('div','');
- titleEl.style.cssText='font-size:10px;font-weight:700;color:var(--teal2);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px;font-family:Gilroy,sans-serif';
+ titleEl.style.cssText='font-size:13px;font-weight:800;color:var(--teal2);text-transform:uppercase;letter-spacing:.8px;margin-bottom:6px;font-family:Gilroy,sans-serif';
  titleEl.textContent=egwTitle;
  egwContainer.appendChild(titleEl);
  }
  egwContainer.appendChild(mkEgwBody(egwBody,0,key));
  if(_esS&&_esS.length>1){_esS.slice(1).forEach(function(q,qi){
- if(q.title){var t2=mk('div','');t2.style.cssText='font-size:10px;font-weight:700;color:var(--teal2);text-transform:uppercase;letter-spacing:.5px;margin:14px 0 6px;font-family:Gilroy,sans-serif';t2.textContent=q.title;egwContainer.appendChild(t2);}
+ if(q.title){var t2=mk('div','');t2.style.cssText='font-size:13px;font-weight:800;color:var(--teal2);text-transform:uppercase;letter-spacing:.8px;margin:14px 0 6px;font-family:Gilroy,sans-serif';t2.textContent=q.title;egwContainer.appendChild(t2);}
  egwContainer.appendChild(mkEgwBody(q.body,qi+1,key));});}
  panes[1].appendChild(egwContainer);
  } else {
@@ -22787,7 +22787,7 @@ function buildAC(el,vi,bi,ci,txt){
  var sdabcWrap=mk('div','');sdabcWrap.style.cssText='font-family:Roboto,system-ui,sans-serif;font-size:var(--cfs,14px);line-height:1.8;color:var(--ink1)';
  if(sdabcTitle){
  var sdabcTitleEl=mk('div','');
- sdabcTitleEl.style.cssText='font-size:10px;font-weight:700;color:var(--teal2);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px;font-family:Gilroy,sans-serif';
+ sdabcTitleEl.style.cssText='font-size:13px;font-weight:800;color:var(--teal2);text-transform:uppercase;letter-spacing:.8px;margin-bottom:6px;font-family:Gilroy,sans-serif';
  sdabcTitleEl.textContent=sdabcTitle;
  sdabcWrap.appendChild(sdabcTitleEl);
  }
@@ -29981,7 +29981,7 @@ function renderCommentary(){
  dot2.style.cssText='display:inline-block;width:7px;height:7px;border-radius:50%;background:'+(hlColors[hlVal2.col]||hlColors.y)+';margin-left:3px;vertical-align:middle;flex-shrink:0';
  vnum.appendChild(dot2);
  }
- var vtitle=mk('div','');vtitle.style.cssText='flex:1;font-size:11px;font-weight:700;color:var(--ink1);text-transform:uppercase;letter-spacing:.5px';vtitle.textContent=firstTitle;
+ var vtitle=mk('div','');vtitle.style.cssText='flex:1;font-size:13px;font-weight:800;color:var(--teal2);text-transform:uppercase;letter-spacing:.8px;font-family:Gilroy,sans-serif';vtitle.textContent=firstTitle;
  var arr=mk('span','');arr.style.cssText='color:var(--teal2);font-size:10px;transition:transform .2s;flex-shrink:0';arr.textContent='\u25BC';
  hdr.appendChild(vnum);hdr.appendChild(vtitle);hdr.appendChild(arr);
  card.appendChild(hdr);
@@ -37157,7 +37157,7 @@ window.closeWcsPresenter=closePres;
 <script src="data/egw_gospels2.js" defer></script><script src="data/egw_nl_pp.js" defer></script><script src="data/egw_pp_en.js" defer></script><script src="data/egw_nl_pk.js" defer></script><script src="data/egw_pk_en.js" defer></script><script src="data/egw_nl_aa.js" defer></script><script src="data/egw_aa_en.js" defer></script><script src="data/egw_nl_gc.js" defer></script><script src="data/egw_gc_en.js" defer></script>
 <script>/*UPDBANNER*/
 (function(){
-var BUILD='20261210y';
+var BUILD='20261211a';
 window.__BUILD=BUILD;
 var TX={
  t:{en:'New version available',nl:'Nieuwe versie beschikbaar',es:'Nueva versión disponible',de:'Neue Version verfügbar'},
