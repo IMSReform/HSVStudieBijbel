@@ -1,10 +1,10 @@
 {
- "v": "20261213k",
+ "v": "20261213m",
  "notes": {
-  "nl": "SSL: live tabelvoorbeeld tijdens het bewerken van een notitie",
-  "en": "SSL: live table preview while editing a note",
-  "es": "ELS: vista previa de tabla al editar",
-  "de": "SSL: Live-Tabellenvorschau beim Bearbeiten"
+  "nl": "Nieuwe terug-knop: ga terug naar je vorige plek (hoofdstuk + commentaar/Bijbel)",
+  "en": "New back button: return to your previous place (chapter + commentary/Bible)",
+  "es": "Nuevo botón atrás: vuelve a tu lugar anterior",
+  "de": "Neue Zurück-Taste: zur vorigen Stelle zurück"
  },
  "log": [
   {

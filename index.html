@@ -48006,7 +48006,7 @@ window.closeWcsPresenter=closePres;
 <script src="data/egw_gospels2.js" defer></script><script src="data/egw_nl_pp.js" defer></script><script src="data/egw_pp_en.js" defer></script><script src="data/egw_nl_pk.js" defer></script><script src="data/egw_pk_en.js" defer></script><script src="data/egw_nl_aa.js" defer></script><script src="data/egw_aa_en.js" defer></script><script src="data/egw_nl_gc.js" defer></script><script src="data/egw_gc_en.js" defer></script>
 <script>/*UPDBANNER*/
 (function(){
-var BUILD='20261213k';
+var BUILD='20261213m';
 window.__BUILD=BUILD;
 var TX={
  t:{en:'New version available',nl:'Nieuwe versie beschikbaar',es:'Nueva versión disponible',de:'Neue Version verfügbar'},
@@ -49826,6 +49826,43 @@ document.addEventListener('paste',function(e){
 <script>/*NOHSCROLL*/(function(){
 var st=document.createElement('style');st.textContent='#lessonPane{overflow-x:hidden}';document.head.appendChild(st);
 setInterval(function(){var p=document.getElementById('lessonPane');if(p&&!p.style.overflowX&&p.scrollLeft!==0)p.scrollLeft=0;},400);
+})();</script>
+<script>/*GDFLUSH*/(function(){
+if(typeof gdSync!=='function'||typeof gdScheduleSync!=='function'||typeof gdIsAuthed!=='function')return;
+var dirty=false,warned=0;
+function L(nl,en,es,de){var l=(typeof LANG!=='undefined'?LANG:'en');return l==='nl'?nl:l==='es'?es:l==='de'?de:en;}
+var os=window.gdScheduleSync;
+window.gdScheduleSync=function(){dirty=true;return os.apply(this,arguments);};try{gdScheduleSync=window.gdScheduleSync;}catch(e){}
+var og=window.gdSync;
+window.gdSync=function(){dirty=false;return og.apply(this,arguments);};try{gdSync=window.gdSync;}catch(e){}
+function flush(){try{if(!dirty)return;if(gdIsAuthed()){clearTimeout(GD.SYNC_TIMER);dirty=false;og(false);}else warn();}catch(e){}}
+function warn(){try{if(warned>=2)return;if(!localStorage.getItem('rbGdToken'))return;warned++;if(typeof toast==='function')toast(L('Google Drive-verbinding verlopen — log opnieuw in via Instellingen om te synchroniseren','Google Drive session expired — sign in again in Settings to sync','Sesión de Google Drive caducada — vuelve a iniciar sesión en Ajustes','Google-Drive-Sitzung abgelaufen — in den Einstellungen erneut anmelden'));}catch(e){}}
+document.addEventListener('visibilitychange',function(){if(document.hidden)flush();else{try{if(localStorage.getItem('rbGdToken')&&!gdIsAuthed())warn();}catch(e){}}});
+window.addEventListener('pagehide',flush);
+setTimeout(function(){try{if(localStorage.getItem('rbGdToken')&&!gdIsAuthed())warn();}catch(e){}},4000);
+})();</script>
+<script>/*BACKNAV*/(function(){
+var tb=document.getElementById('tbarScroll');if(!tb||typeof renderChapter!=='function'||typeof CUR==='undefined')return;
+function T(nl,en,es,de){var l=(typeof LANG!=='undefined'?LANG:'en');return l==='nl'?nl:l==='es'?es:l==='de'?de:en;}
+var stack=[],last=null,going=false;
+function src(){try{return (window._mainCmnt&&window._mainCmnt.get())||'';}catch(e){return '';}}
+var b=document.createElement('button');b.id='backNavBtn';b.type='button';
+b.title=T('Terug naar vorige plek','Back to previous place','Volver al lugar anterior','Zurück zur vorigen Stelle');
+b.style.cssText='display:none;background:none;border:none;cursor:pointer;padding:6px 8px;color:rgba(255,255,255,.85);flex-shrink:0;line-height:1;margin-left:2px';
+b.innerHTML='<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>';
+tb.insertBefore(b,tb.firstChild);
+function show(){b.style.display=stack.length?'flex':'none';b.style.alignItems='center';}
+var oc=window.renderChapter;
+if(!oc._bn){var nr=function(){var r=oc.apply(this,arguments);
+ try{var cur={bi:CUR.bi,ci:CUR.ci,src:src()};
+  if(!going&&last&&(last.bi!==cur.bi||last.ci!==cur.ci)){stack.push(last);if(stack.length>60)stack.shift();}
+  last=cur;going=false;show();}catch(e){}
+ return r;};nr._bn=1;try{renderChapter=nr;}catch(e){}window.renderChapter=nr;}
+b.onclick=function(e){e.stopPropagation();var p=stack.pop();if(!p){show();return;}
+ going=true;CUR.bi=p.bi;CUR.ci=p.ci;
+ try{if(window._mainCmnt&&window._mainCmnt.get()!==p.src)window._mainCmnt.set(p.src);}catch(x){}
+ renderChapter();show();};
+setTimeout(function(){last={bi:CUR.bi,ci:CUR.ci,src:src()};},800);
 })();</script>
 </body>
 </html>
