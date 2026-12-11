@@ -1,10 +1,10 @@
 {
- "v": "20261213i",
+ "v": "20261213k",
  "notes": {
-  "nl": "Plakbriefje op iPad: eerst lezen, tweede tik om te bewerken",
-  "en": "Sticky note on iPad: view first, second tap to edit",
-  "es": "Nota adhesiva en iPad: primero ver, segundo toque para editar",
-  "de": "Haftnotiz auf iPad: erst ansehen, zweiter Tipp zum Bearbeiten"
+  "nl": "SSL: live tabelvoorbeeld tijdens het bewerken van een notitie",
+  "en": "SSL: live table preview while editing a note",
+  "es": "ELS: vista previa de tabla al editar",
+  "de": "SSL: Live-Tabellenvorschau beim Bearbeiten"
  },
  "log": [
   {
