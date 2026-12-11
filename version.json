@@ -1,10 +1,10 @@
 {
- "v": "20261212x",
+ "v": "20261213a",
  "notes": {
-  "nl": "Thema-blokken (Bijbel/Notities) verslepen via het label werkt nu",
-  "en": "Topic blocks can be dragged by their tab label",
-  "es": "Los bloques de tema se pueden arrastrar por su etiqueta",
-  "de": "Themenblöcke lassen sich am Etikett ziehen"
+  "nl": "SDA-commentaar: trefwoorden vet in donkerblauw, vers turquoise",
+  "en": "SDA commentary: key phrases bold dark blue, verse in turquoise",
+  "es": "Comentario ASD: frases clave en negrita azul oscuro, versículo turquesa",
+  "de": "SDA-Kommentar: Stichwörter fett dunkelblau, Vers türkis"
  },
  "log": [
   {
