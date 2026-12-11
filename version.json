@@ -1,10 +1,10 @@
 {
- "v": "20261213d",
+ "v": "20261213g",
  "notes": {
-  "nl": "SSL: notities/Bijbelblokken binnen dezelfde plek omwisselen door te slepen",
-  "en": "SSL: reorder note blocks within the same spot by dragging",
-  "es": "ELS: reordenar bloques arrastrando",
-  "de": "SSL: Blöcke per Ziehen umordnen"
+  "nl": "SSL: tabellen plakken in notities (Word/Excel/web)",
+  "en": "SSL: paste tables into notes (Word/Excel/web)",
+  "es": "ELS: pegar tablas en notas",
+  "de": "SSL: Tabellen in Notizen einfügen"
  },
  "log": [
   {
