@@ -1,10 +1,10 @@
 {
- "v": "20261212r",
+ "v": "20261212u",
  "notes": {
-  "nl": "SDA-commentaar netjes opgemaakt (geen PDF-regelbreuken meer)",
-  "en": "SDA commentary cleanly formatted",
-  "es": "Comentario ASD con formato limpio",
-  "de": "SDA-Kommentar sauber formatiert"
+  "nl": "Commentaar-knoppen in de boekkiezer werken nu goed",
+  "en": "Commentary chips in the book picker fixed",
+  "es": "Botones de comentario en el selector corregidos",
+  "de": "Kommentar-Chips in der Buchauswahl repariert"
  },
  "log": [
   {
