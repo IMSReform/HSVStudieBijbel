@@ -47981,7 +47981,7 @@ window.closeWcsPresenter=closePres;
 <script src="data/egw_gospels2.js" defer></script><script src="data/egw_nl_pp.js" defer></script><script src="data/egw_pp_en.js" defer></script><script src="data/egw_nl_pk.js" defer></script><script src="data/egw_pk_en.js" defer></script><script src="data/egw_nl_aa.js" defer></script><script src="data/egw_aa_en.js" defer></script><script src="data/egw_nl_gc.js" defer></script><script src="data/egw_gc_en.js" defer></script>
 <script>/*UPDBANNER*/
 (function(){
-var BUILD='20261212n';
+var BUILD='20261212p';
 window.__BUILD=BUILD;
 var TX={
  t:{en:'New version available',nl:'Nieuwe versie beschikbaar',es:'Nueva versión disponible',de:'Neue Version verfügbar'},
@@ -49619,6 +49619,37 @@ function block(e){
  if(!inBar(e))return;var c=e.changedTouches&&e.changedTouches[0];if(c&&c.touchType==='stylus')return;
  if(penDown||Date.now()-penT<7000||(c&&(c.radiusX>17||c.radiusY>17))){if(e.cancelable)e.preventDefault();e.stopImmediatePropagation();}
 },{capture:true,passive:false});});
+})();</script>
+<script>/*RESUME*/(function(){
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){}}
+// 1) language: remember only what the user picked with the language buttons
+document.addEventListener('click',function(e){var b=e.target&&e.target.closest&&e.target.closest('[id^="sdl-"]');if(b)ls('rbLangKeep',b.id.slice(4));},true);
+function fixLang(){var k=ls('rbLangKeep');if(!k||typeof LANG==='undefined'||LANG===k||typeof setLang!=='function')return;if(!document.getElementById('sdl-'+k))return;try{setLang(k);}catch(e){}}
+setTimeout(fixLang,900);setTimeout(fixLang,2500);
+// 2) Sabbath School resume
+function pane(){return document.getElementById('lessonPane');}
+function open(){var m=document.getElementById('lessonMode');return m&&m.style.display!=='none'&&!m.classList.contains('lsl');}
+function snap(){try{if(!open()||typeof settings==='undefined'||!settings.lessons)return;var s=settings.lessons;if(!s.pack||s.cur==null)return;
+ var p=pane();ls('rbLsResume',JSON.stringify({pack:s.pack,cur:s.cur,sc:p?p.scrollTop:0,rd:s.rd||null,open:1,lang:(typeof LANG!=='undefined'?LANG:'')}));}catch(e){}}
+setInterval(snap,1500);window.addEventListener('pagehide',snap);document.addEventListener('visibilitychange',function(){if(document.hidden)snap();});
+function restore(){try{var r=JSON.parse(ls('rbLsResume')||'null');if(!r||typeof settings==='undefined')return;
+ if(!settings.lessons)settings.lessons={};var s=settings.lessons;if(!s.data)s.data={};
+ s.pack=r.pack;s.cur=r.cur;s.sc=r.sc||0;if(r.rd)s.rd=r.rd;s.open=true;window._rsc=r.sc||0;}catch(e){}}
+setTimeout(restore,300);
+var oo=window.openLessons;
+if(typeof oo==='function'&&!oo._rs){window.openLessons=function(){try{restore();}catch(e){}var x=oo.apply(this,arguments);
+ var sc=window._rsc||0;if(sc>0)[500,1200,2200].forEach(function(t){setTimeout(function(){var p=pane();if(p&&p.scrollTop<sc-40&&!window._rsU)p.scrollTop=sc;},t);});return x;};window.openLessons._rs=1;
+ document.addEventListener('touchstart',function(){window._rsU=1;},{capture:true,passive:true});}
+})();</script>
+<script>/*NOSEL*/(function(){
+var st=document.createElement('style');st.textContent='#lsInkBar,#lsInkBar *{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important;-webkit-tap-highlight-color:transparent}html.lsPenOn #lessonMode,html.lsPenOn #lessonMode *{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important}html.lsPenOn #lessonMode ::selection{background:transparent!important}';
+document.head.appendChild(st);
+function clr(){try{var s=window.getSelection();if(s&&s.rangeCount&&!s.isCollapsed)s.removeAllRanges();}catch(e){}}
+function on(){var L=document.getElementById('lsInk');return !!(L&&L.classList.contains('on'));}
+setInterval(function(){document.documentElement.classList.toggle('lsPenOn',on());},300);
+document.addEventListener('selectstart',function(e){var t=e.target&&(e.target.nodeType===1?e.target:e.target.parentElement);if(!t||!t.closest)return;if(t.closest('#lsInkBar')||(on()&&t.closest('#lessonMode'))){e.preventDefault();}},true);
+document.addEventListener('selectionchange',function(){if(on()){var s=window.getSelection(),n=s&&s.anchorNode;var el=n&&(n.nodeType===1?n:n.parentElement);if(el&&el.closest&&el.closest('#lessonMode'))clr();}});
+document.addEventListener('pointerdown',function(e){if(on()&&e.target&&e.target.closest&&e.target.closest('#lessonMode'))clr();},true);
 })();</script>
 </body>
 </html>

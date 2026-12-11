@@ -1,10 +1,10 @@
 {
- "v": "20261212n",
+ "v": "20261212p",
  "notes": {
-  "nl": "Pen-balk reageert niet meer op je hand tijdens het schrijven",
-  "en": "Pen bar ignores your palm while writing",
-  "es": "La barra del lápiz ignora la palma al escribir",
-  "de": "Stiftleiste ignoriert die Handfläche beim Schreiben"
+  "nl": "Pen: geen tekstselectie meer tijdens schrijven",
+  "en": "Pen: no text selection while writing",
+  "es": "Lápiz: sin selección de texto al escribir",
+  "de": "Stift: keine Textauswahl beim Schreiben"
  },
  "log": [
   {
