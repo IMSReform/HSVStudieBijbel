@@ -1,10 +1,10 @@
 {
- "v": "20261213q",
+ "v": "20261213s",
  "notes": {
-  "nl": "EGW-teksten: \"Heere\" i.p.v. \"Here\" (past bij de HSV)",
-  "en": "EGW texts: \"Heere\" instead of \"Here\" (matches HSV)",
-  "es": "Textos EGW: \"Heere\" en lugar de \"Here\"",
-  "de": "EGW-Texte: \"Heere\" statt \"Here\""
+  "nl": "EGW-bijbelkommentaar: twee scanfouten hersteld",
+  "en": "EGW Bible commentary: two scan errors fixed",
+  "es": "Comentario EGW: dos errores corregidos",
+  "de": "EGW-Kommentar: zwei Scanfehler korrigiert"
  },
  "log": [
   {
