@@ -48026,7 +48026,7 @@ window.closeWcsPresenter=closePres;
 <script src="data/egw_gospels2.js" defer></script><script src="data/egw_nl_pp.js" defer></script><script src="data/egw_pp_en.js" defer></script><script src="data/egw_nl_pk.js" defer></script><script src="data/egw_pk_en.js" defer></script><script src="data/egw_nl_aa.js" defer></script><script src="data/egw_aa_en.js" defer></script><script src="data/egw_nl_gc.js" defer></script><script src="data/egw_gc_en.js" defer></script>
 <script>/*UPDBANNER*/
 (function(){
-var BUILD='20261215s';
+var BUILD='20261215t';
 window.__BUILD=BUILD;
 var TX={
  t:{en:'New version available',nl:'Nieuwe versie beschikbaar',es:'Nueva versión disponible',de:'Neue Version verfügbar'},
@@ -49971,7 +49971,7 @@ function openPop(idxs,bi,ci,vi){
    h+='<div class="tx" style="display:none" data-gx="'+g+'"></div></div>';
   }
   try{var sm=window.SYNSUM&&window.SYNSUM[d[0]];if(sm){var li=L()==='nl'?0:L()==='es'?1:2;h+=sumBox(sm[li]);}}catch(e){}
-  h+='<div class="bt">'+(window.SYNCMP&&window.SYNCMP[d[0]]?'<button class="bt-cmp">'+({nl:'Vergelijking',es:'Comparación',en:'Comparison'}[L()]||'Comparison')+'</button>':'')+'<button class="bt-add">'+({nl:'+ Studie / SSL',es:'+ Añadir',en:'+ Add'}[L()]||'+ Add')+'</button></div>';
+  h+='<div class="bt">'+(window.SYNCMP&&window.SYNCMP[d[0]]?'<button class="bt-cmp">'+({nl:'Vergelijking',es:'Comparación',en:'Comparison'}[L()]||'Comparison')+'</button>':'')+'<button class="bt-add" title="'+({nl:'Studie / SSL',es:'Añadir',en:'Add'}[L()]||'Add')+'"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle"><path d="M9 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-4"/><line x1="12" y1="1.5" x2="12" y2="10"/><path d="M8 10l4 5 4-5z" fill="currentColor"/></svg></button></div>';
   pop.innerHTML=h;pop.classList.add('on');bindSum(pop);
   pop.querySelector('.sx').onclick=close;
   [].forEach.call(pop.querySelectorAll('.ch button'),function(b){b.onclick=function(){cur=+b.dataset.k;draw();};});
@@ -50107,7 +50107,7 @@ function openTab(d,mode,idxs,bi,ci,vi){
  var cols=[],i;
  for(i=0;i<4;i++){var r=d[3][i][0]||d[4][i][0];cols.push({g:i,ref:r||null,items:[]});}
  var hasC=!!(window.SYNCMP&&window.SYNCMP[d[0]]),LL=L();
- tab.innerHTML='<div class="th"><button id="synBk">‹ '+({nl:'Parallel',es:'Paralelo',en:'Parallel',de:'Parallele'}[LL]||'Parallel')+'</button><div class="sp"></div><button id="synCl">✕</button><div class="tt">'+esc(ttl(d))+'</div></div>'+chipsH+'<div class="tb2">'+(hasC&&wide?'<button id="synT1" class="on">'+({nl:'Parallel',es:'Paralelo',en:'Parallel',de:'Parallel'}[LL]||'Parallel')+'</button><button id="synT2">'+({nl:'Vergelijking',es:'Comparación',en:'Comparison',de:'Vergleich'}[LL]||'Comparison')+'</button>':'')+'<div class="sp"></div><button id="synAd">'+({nl:'+ Studie / SSL',es:'+ Añadir',en:'+ Add'}[LL]||'+ Add')+'</button>'+(hasC?'<button id="synRot" title="⇄">⇄</button>':'')+'<button id="synFm">A−</button><button id="synFp">A+</button><button id="synDf">'+t('diff')+'</button></div><div class="hint">'+t('shared')+'</div><div class="tg" id="synG"></div><div class="cmw" id="synCm2" style="display:none"></div>';
+ tab.innerHTML='<div class="th"><button id="synBk">‹ '+({nl:'Parallel',es:'Paralelo',en:'Parallel',de:'Parallele'}[LL]||'Parallel')+'</button><div class="sp"></div><button id="synCl">✕</button><div class="tt">'+esc(ttl(d))+'</div></div>'+chipsH+'<div class="tb2">'+(hasC&&wide?'<button id="synT1" class="on">'+({nl:'Parallel',es:'Paralelo',en:'Parallel',de:'Parallel'}[LL]||'Parallel')+'</button><button id="synT2">'+({nl:'Vergelijking',es:'Comparación',en:'Comparison',de:'Vergleich'}[LL]||'Comparison')+'</button>':'')+'<div class="sp"></div><button id="synAd" title="'+({nl:'Studie / SSL',es:'Añadir',en:'Add'}[LL]||'Add')+'"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle"><path d="M9 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-4"/><line x1="12" y1="1.5" x2="12" y2="10"/><path d="M8 10l4 5 4-5z" fill="currentColor"/></svg></button>'+(hasC?'<button id="synRot" title="⇄">⇄</button>':'')+'<button id="synFm">A−</button><button id="synFp">A+</button><button id="synDf">'+t('diff')+'</button></div><div class="hint">'+t('shared')+'</div><div class="tg" id="synG"></div><div class="cmw" id="synCm2" style="display:none"></div>';
  tab.classList.add('on');tab.classList.remove('df');
  document.getElementById('synCl').onclick=function(){tab.classList.remove('on');};
  document.getElementById('synBk').onclick=function(){tab.classList.remove('on');var l=window._synLast;if(l)openPop(l[0],l[1],l[2],l[3]);};
