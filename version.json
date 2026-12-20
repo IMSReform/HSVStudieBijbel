@@ -1,12 +1,24 @@
 {
- "v": "20261215zzzw",
+ "v": "20261215zzzzf",
  "notes": {
-  "nl": "EGW-boeken: splitscreen met twee talen (ES/EN/NL) naast elkaar, synchroon scrollen per alinea, tik op een alinea om dezelfde alinea in de andere taal te zien. Bijbelverwijzing zonder vers (bv. \"Zie 1 Samuël 15\") opent dat hoofdstuk in het tweede venster. Conflict-serie-knop staat nu in de rij naast EGW.",
-  "en": "EGW books: two-language split screen (ES/EN/NL) with paragraph-synchronised scrolling; tap a paragraph to see the same one in the other language. Chapter-only Bible references (e.g. \"See 1 Samuel 15\") open that chapter in the second pane. Conflict Series button now sits in the row next to EGW.",
-  "es": "Libros de EGW: pantalla dividida en dos idiomas (ES/EN/NL) con desplazamiento sincronizado por párrafo; toca un párrafo para ver el mismo en el otro idioma. Una referencia bíblica sin versículo abre ese capítulo en el segundo panel. El botón Gran Conflicto está ahora en la fila junto a EGW.",
-  "de": "EGW-Bücher: Zweisprachiger Splitscreen mit synchronem Scrollen pro Absatz."
+  "nl": "Conflict-serie opent nu standaard in de split screen naast de Bijbel (zoals Bijbel+commentaar); Bijbelverwijzingen springen in de Bijbel naar het vers. De knop met twee kolommen opent het aparte taalvenster: twee talen naast elkaar, synchroon scrollen per alinea. Markeren met het gewone app-menu.",
+  "en": "Conflict Series now opens by default in the split screen next to the Bible (like Bible + commentary); Bible references jump to the verse in the Bible. The two-column button opens the separate language window: two languages side by side, synchronised scrolling per paragraph. Highlighting uses the normal app menu.",
+  "es": "La serie El Gran Conflicto se abre por defecto en la pantalla dividida junto a la Biblia (como Biblia + comentario); las referencias bíblicas saltan al versículo. El botón de dos columnas abre la ventana de idiomas: dos idiomas lado a lado con desplazamiento sincronizado por párrafo. Resaltado con el menú normal.",
+  "de": "Conflict-Serie öffnet jetzt standardmäßig im Splitscreen neben der Bibel."
  },
  "log": [
+  {
+   "nl": "EGW-lezer: markeren met hetzelfde menu als de Bijbel; nieuwe 📖-knop opent de Bijbel in het tweede venster en een Bijbelverwijzing (ook met vers) springt daar direct naar die tekst.",
+   "en": "EGW reader: highlighting uses the same menu as the Bible; new 📖 button opens the Bible in the second pane and any Bible reference (with verse too) jumps straight to that verse.",
+   "es": "Lector EGW: resaltado con el mismo menú que la Biblia; nuevo botón 📖 abre la Biblia en el segundo panel y cualquier referencia salta directamente a ese versículo.",
+   "de": "EGW-Leser: Markieren mit demselben Menü wie die Bibel; neue 📖-Taste öffnet die Bibel im zweiten Fenster."
+  },
+  {
+   "nl": "EGW-boeken: splitscreen met twee talen (ES/EN/NL) naast elkaar, synchroon scrollen per alinea, tik op een alinea om dezelfde alinea in de andere taal te zien. Bijbelverwijzing zonder vers (bv. \"Zie 1 Samuël 15\") opent dat hoofdstuk in het tweede venster. Conflict-serie-knop staat nu in de rij naast EGW.",
+   "en": "EGW books: two-language split screen (ES/EN/NL) with paragraph-synchronised scrolling; tap a paragraph to see the same one in the other language. Chapter-only Bible references (e.g. \"See 1 Samuel 15\") open that chapter in the second pane. Conflict Series button now sits in the row next to EGW.",
+   "es": "Libros de EGW: pantalla dividida en dos idiomas (ES/EN/NL) con desplazamiento sincronizado por párrafo; toca un párrafo para ver el mismo en el otro idioma. Una referencia bíblica sin versículo abre ese capítulo en el segundo panel. El botón Gran Conflicto está ahora en la fila junto a EGW.",
+   "de": "EGW-Bücher: Zweisprachiger Splitscreen mit synchronem Scrollen pro Absatz."
+  },
   {
    "nl": "iPhone/iPad klein: nieuwe kop als pill met verborgen knoppen onder het pijltje, vloeiende overgang naar de statusbalk, dikkere onderbalk, animatie bij verbergen. Markeerpopups met kleuren en onderstreping, sterretje bij kruisverwijzingen, SSL met handvatten bij selectie, pen en donkere modus, minder lege ruimte onderaan lessen, vertalingsnaam op grote schermen, \"Mijn draden\" verwijderd. Nieuw: Ellen G. White lezen in de boekkiezer met markeren, zoeken en aantikbare Bijbelverwijzingen. Parallellen komen als tabel in lessen; het parallel-icoon verbergt zich als er geen ruimte is (te vinden onder kruisverwijzingen).",
    "en": "Small iPhone/iPad: new pill header with hidden buttons under the arrow, smooth fade into the status bar, thicker bottom bar, hide/show animation. Highlight popups with colours and underline, star on cross-references, SSL with selection handles, pen and dark mode, less empty space at the end of lessons, translation name on wide screens, \"My Threads\" removed. New: read Ellen G. White in the book picker with highlighting, search and tappable Bible references. Parallels are added to lessons as a table; the parallel icon hides when there is no room (find it under cross-references).",
