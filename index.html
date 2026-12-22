@@ -24448,7 +24448,7 @@ window.closeWcsPresenter=closePres;
 <script src="data/egw_gospels2.js" defer></script><script src="data/egw_nl_pp.js" defer></script><script src="data/egw_pp_en.js" defer></script><script src="data/egw_nl_pk.js" defer></script><script src="data/egw_pk_en.js" defer></script><script src="data/egw_nl_aa.js" defer></script><script src="data/egw_aa_en.js" defer></script><script src="data/egw_nl_gc.js" defer></script><script src="data/egw_gc_en.js" defer></script>
 <script>/*UPDBANNER*/
 (function(){
-var BUILD='20261215zzzzzzzzzzzzf';
+var BUILD='20261215zzzzzzzzzzzzg';
 window.__BUILD=BUILD;
 var TX={
  t:{en:'New version available',nl:'Nieuwe versie beschikbaar',es:'Nueva versión disponible',de:'Neue Version verfügbar'},
@@ -27797,7 +27797,7 @@ function injCss(){
  '#egwRd.sp .egct{padding:14px 16px}'+
  '.egct .egk{font-family:inherit;text-transform:uppercase;letter-spacing:1px;font-size:.62em;color:var(--teal);text-align:center;margin-top:10px}'+
  '.egct h1{font-size:1.5em;text-align:center;margin:4px 0 18px;line-height:1.25;font-weight:700}'+
- '.egp{margin:0 0 .8em;text-align:left;position:relative;border-radius:6px}.egp.on{background:rgba(46,196,182,.2);box-shadow:0 0 0 4px rgba(46,196,182,.2)}.egp.sub{font-weight:700;font-size:1.05em;margin:1.3em 0 .5em;color:var(--ink2)}'+
+ '.egp{margin:0 0 .8em;text-align:left;position:relative;border-radius:6px}.egp.egcn,.egp.egcont{display:inline}.egp.egcn::after{content:" "}.egp.egcont::after{content:"";display:block;margin-bottom:.8em}.egp.on{background:rgba(46,196,182,.2);box-shadow:0 0 0 4px rgba(46,196,182,.2)}.egp.sub{font-weight:700;font-size:1.05em;margin:1.3em 0 .5em;color:var(--ink2)}'+
  '.egpn::before{content:attr(data-p);position:absolute;left:-2px;transform:translateX(-100%);font:600 10px -apple-system,sans-serif;color:var(--ink3);top:.55em;opacity:.8;user-select:none;-webkit-user-select:none}'+
  '@media(max-width:820px){.egpn::before{position:static;display:inline-block;transform:none;margin-right:5px;vertical-align:super;font-size:9px}}#egwRd.sp .egpn::before{position:static;display:inline-block;transform:none;margin-right:5px;vertical-align:super;font-size:9px}'+
  '.egref{color:var(--teal);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;cursor:pointer}.egq{color:inherit;text-decoration-color:var(--teal)}.egp mark{color:inherit;border-radius:3px;padding:0}body.dark .egp mark{color:#101c22}.egp.fl{animation:egfl 1.6s}@keyframes egfl{0%,60%{background:rgba(46,196,182,.35)}100%{background:none}}'+
@@ -27981,7 +27981,8 @@ function pInner(k,ci,i,p,pn){
 function showPane(j,ci,pi,flash){
  var k=P[j].k,b=EG[k];ci=Math.max(0,Math.min(b.ch.length-1,ci));P[j].ci=ci;var c=b.ch[ci],last='',h='';setLang(langOf(k));
  h+='<div class="egk">'+(c.n?L.cap+' '+(c.r||c.n):'')+'</div><h1>'+esc(c.t)+'</h1>';
- c.p.forEach(function(p,i){var pn=(p[0]&&p[0]!==last)?p[0]:'';if(p[0])last=p[0];h+='<div class="egp'+(p[2]?' sub':'')+'" data-i="'+i+'" data-pn="'+pn+'">'+pInner(k,ci,i,p,pn)+'</div>'});
+ function _cn(i){var a=c.p[i-1],b=c.p[i];return !!(a&&b&&!a[2]&&!b[2]&&!/[.!?\u2026:;"'\u201d\u2019\u00bb)\]\u2014\u2013]\s*$/.test(a[1])&&/^[a-z\u00e0-\u00ff]/.test(b[1]))}
+  c.p.forEach(function(p,i){var pn=(p[0]&&p[0]!==last)?p[0]:'';if(p[0])last=p[0];h+='<div class="egp'+(p[2]?' sub':'')+(_cn(i)?' egcont':'')+(_cn(i+1)?' egcn':'')+'" data-i="'+i+'" data-pn="'+pn+'">'+pInner(k,ci,i,p,pn)+'</div>'});
  if(j===0){h+='<div class="egnav">'+(ci>0?'<button data-d="-1">\u2039 '+esc(b.ch[ci-1].t)+'</button>':'')+(ci<b.ch.length-1?'<button data-d="1">'+esc(b.ch[ci+1].t)+' \u203a</button>':'')+'</div>'}
  var ct=q('egCt'+j);ct.innerHTML=h;ct.style.fontSize=FS+'px';
  ct.querySelectorAll('.egnav button').forEach(function(x){x.onclick=function(){showCh(ci+(+x.dataset.d),0);q('egBody0').scrollTop=0}});
